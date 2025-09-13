@@ -1,0 +1,25 @@
+info
+add
+Vladislav
+123
+54
+6000
+4
+78
+454
+456789
+execute_script C:\Users\eshuk\OneDrive\Рабочий стол\лабы\ПокупкиПродажи\lab-5\client\src\main\java\itmo\programming\client\tests\test1
+order_type
+help
+info
+show
+first_element
+remove_by_id 1
+remove_by_id 3
+clear
+max_person
+min_coordinates
+remove_lower
+find_by_id 1
+remove_greater
+exit

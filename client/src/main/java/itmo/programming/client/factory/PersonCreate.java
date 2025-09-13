@@ -1,0 +1,41 @@
+package itmo.programming.client.factory;
+
+import itmo.programming.client.manager.ConsoleManager;
+import itmo.programming.model.Person;
+
+/**
+ * Класс для запрашивания и заполнения полей Person и для дальнейшей сборки экземпляров модели.
+ */
+public class PersonCreate extends Create<Person> {
+
+    /**
+     * Конструктор.
+     *
+     * @param consoleManager consoleManager.
+     */
+    public PersonCreate(ConsoleManager consoleManager) {
+        super(consoleManager);
+    }
+
+    /**
+     * Запрашивание полей и возврат экземпляра собранной модели.
+     */
+    @Override
+    public Person build() {
+        return new Person(askLong("Person.height",
+                "(Long, поле должно быть больше нуля)",
+                l -> (l != null && l > 0)),
+                askDouble("Person.weight",
+                        "(Double, поле должно быть больше нуля)",
+                        d -> (d != null && d > 0)),
+                askString("Person.passportID",
+                        "(String, не может быть пустым)",
+                        s -> {
+                            if (s.isEmpty()) {
+                                return false;
+                            }
+                            return true;
+                        })
+        );
+    }
+}
